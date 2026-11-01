@@ -84,6 +84,10 @@ int State::push(bool val) {
     lua_pushboolean(L, val);
     return 1;
 };
+int State::pushnil() {
+    lua_pushnil(L);
+    return 1;
+}
 int State::push(lua_object_t* val) {
     luaA_object_push(L, val);
     return 1;

@@ -87,6 +87,7 @@ struct State {
     int push(unsigned int);
     int push(unsigned short i) { return push((int)i); }
     int push(bool);
+    int pushnil();
     int push(lua_object_t*);
 
     void insert(int idx) { lua_insert(L, idx); }
@@ -99,6 +100,14 @@ struct State {
     template <ObjectLike T>
     int push(T* val) {
         return push(static_cast<lua_object_t*>(val));
+    }
+    template<typename T>
+    int push(const std::optional<T>& val)
+    {
+        if(!val.has_value()) {
+            return pushnil();
+        }
+        return push(val.value());
     }
 };
 
