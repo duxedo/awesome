@@ -2254,8 +2254,8 @@ void client_manage(xcb_window_t w,
           "Failed to manage window with name '{}', class '{}', instance '{}', because reparenting "
           "failed.",
           c->getName().c_str(),
-          c->getCls().c_str(),
-          c->getInstance().c_str());
+          c->getCls().value_or("nil").c_str(),
+          c->getInstance().value_or("nil").c_str());
         event_handle((xcb_generic_event_t*)error);
         p_delete(&error);
         client_unmanage(c, CLIENT_UNMANAGE_FAILED);

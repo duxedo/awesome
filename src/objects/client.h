@@ -116,16 +116,16 @@ struct client: public window_t {
     void setAltIconName(const std::string& name) { this->alt_icon_name = name; }
     /** WM_CLASS stuff */
   private:
-    std::string cls;
-    std::string instance;
+    std::optional<std::string> cls;
+    std::optional<std::string> instance;
 
   public:
     ~client();
-    const std::string& getCls() const { return cls; }
-    const std::string& getInstance() const { return instance; }
+    const std::optional<std::string>& getCls() const { return cls; }
+    const std::optional<std::string>& getInstance() const { return instance; }
 
-    void setCls(const std::string& cls) { this->cls = cls; }
-    void setInstance(const std::string& instance) { this->instance = instance; }
+    void setCls(const std::optional<std::string>& cls) { this->cls = cls; }
+    void setInstance(const std::optional<std::string>& instance) { this->instance = instance; }
     /** Window geometry */
     area_t geometry;
     /** Old window geometry currently configured in X11 */

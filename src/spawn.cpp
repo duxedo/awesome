@@ -231,9 +231,21 @@ void spawn_start_notify(client* c, const char* startup_id) {
             if (c->getCls() == seqclass || c->getInstance() == seqclass) {
                 found = true;
             } else {
-                auto seqbin = std::string_view(sn_startup_sequence_get_binary_name(seq));
-                if (std::ranges::equal(seqbin, c->getCls(), ichar_equals) ||
-                    std::ranges::equal(seqbin, c->getInstance(), ichar_equals)) {
+                auto seqbin = sn_startup_sequence_get_binary_name(seq);
+                auto seqview = std::string_view{seqbin ? seqbin : ""};
+                auto check = [&seqbin, &seqview](const std::optional<std::string>& subject){
+                    if(!!seqbin != !!subject)
+                    {
+                        return false;
+                    }
+                    if(!seqbin)
+                    {
+                        return true;
+                    }
+                    return std::ranges::equal(seqview, subject.value(), ichar_equals);
+                };
+                if (check(c->getCls()) ||
+                    check(c->getInstance())) {
                     found = true;
                 }
             }
