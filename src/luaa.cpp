@@ -1023,6 +1023,13 @@ void init(xdgHandle* /*xdg*/, const Paths& searchpath) {
       {                   "kill",                      Lua::kill},
       {                   "sync",                      Lua::sync},
       {          "_get_key_name",              Lua::get_key_name},
+      {              "backtrace",
+          [](lua_State* L) -> int {
+              auto bt = backtrace_get();
+              lua_pushstring(L, bt);
+              return 1;
+          }
+      },
       {                     NULL,                           NULL}
     };
 
