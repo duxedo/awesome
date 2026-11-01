@@ -83,7 +83,7 @@ static int ewmh_client_update_hints(lua_State* L) {
     return 0;
 }
 
-static int ewmh_update_net_active_window(lua_State* L) {
+static int ewmh_update_net_active_window(lua_State* /*L*/) {
     xcb_window_t win;
 
     if (Manager::get().focus.client) {
@@ -97,7 +97,7 @@ static int ewmh_update_net_active_window(lua_State* L) {
     return 0;
 }
 
-static int ewmh_update_net_client_list(lua_State* L) {
+static int ewmh_update_net_client_list(lua_State* /*L*/) {
     xcb_window_t* wins = p_alloca(xcb_window_t, Manager::get().clients.size());
 
     int n = 0;
@@ -277,7 +277,7 @@ void ewmh_update_net_numbers_of_desktop(void) {
       Manager::get().screen->root, ATOM_NET_NUMBER_OF_DESKTOPS, XCB_ATOM_CARDINAL, count);
 }
 
-int ewmh_update_net_current_desktop(lua_State* L) {
+int ewmh_update_net_current_desktop(lua_State* /*L*/) {
     uint32_t idx = tags_get_current_or_first_selected_index();
 
     getConnection().replace_property(

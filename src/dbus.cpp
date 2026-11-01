@@ -470,12 +470,12 @@ static void a_dbus_process_requests_on_bus(DBusConnection* dbus_connection, GSou
     }
 }
 
-static gboolean a_dbus_process_requests_session(gpointer data) {
+static gboolean a_dbus_process_requests_session(gpointer /*data*/) {
     a_dbus_process_requests_on_bus(dbus_connection_session, &session_source);
     return TRUE;
 }
 
-static gboolean a_dbus_process_requests_system(gpointer data) {
+static gboolean a_dbus_process_requests_system(gpointer /*data*/) {
     a_dbus_process_requests_on_bus(dbus_connection_system, &system_source);
     return TRUE;
 }

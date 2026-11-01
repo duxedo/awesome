@@ -161,7 +161,7 @@ cairo_surface_t* draw_dup_image_surface(cairo_surface_t* surface) {
  * \param error A place to store an error message, if needed
  * \return A cairo image surface or NULL on error.
  */
-cairo_surface_t* draw_load_image(lua_State* L, const char* path, GError** error) {
+cairo_surface_t* draw_load_image(lua_State* /*L*/, const char* path, GError** error) {
     cairo_surface_t* ret;
     GdkPixbuf* buf = gdk_pixbuf_new_from_file(path, error);
 

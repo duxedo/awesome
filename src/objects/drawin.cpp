@@ -572,7 +572,7 @@ static int luaA_drawin_set_cursor(lua_State *L, drawin_t *drawin) {
  * \param drawin The drawin object.
  * \return The number of elements pushed on stack.
  */
-static int luaA_drawin_set_visible(lua_State* L, drawin_t* drawin) {
+static int luaA_drawin_set_visible(lua_State* L, drawin_t* /*drawin*/) {
     drawin_set_visible(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }

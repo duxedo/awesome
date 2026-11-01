@@ -232,7 +232,7 @@ static void xkb_reload_keymap(void) {
     }
 }
 
-static gboolean xkb_refresh(gpointer unused) {
+static gboolean xkb_refresh(gpointer /*unused*/) {
     lua_State* L = globalconf_get_lua_State();
 
     Manager::get().xkb_update_pending = false;

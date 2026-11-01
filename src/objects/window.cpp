@@ -71,10 +71,10 @@ lua_class_t window_class{
   "window",
   nullptr,
   {
-    [](auto* state) -> lua_object_t* {
+    [](auto* /*state*/) -> lua_object_t* {
         assert(false);
         return nullptr;
-    }, [](auto* obj) { assert(false); },
+    }, [](auto* /*obj*/) { assert(false); },
     nullptr, Lua::class_index_miss_property,
     Lua::class_newindex_miss_property,
     }
@@ -143,7 +143,7 @@ void window_set_opacity(lua_State* L, int idx, double opacity) {
  * \param window The window object.
  * \return The number of elements pushed on stack.
  */
-static int luaA_window_set_opacity(lua_State* L, lua_object_t* o) {
+static int luaA_window_set_opacity(lua_State* L, lua_object_t* /*o*/) {
     if (lua_isnil(L, -1)) {
         window_set_opacity(L, -3, -1);
     } else {

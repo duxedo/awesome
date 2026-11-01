@@ -47,7 +47,7 @@
         setfunc(L, -1, xutil_get_text_property_from_reply(reply));                 \
         lua_pop(L, 1);                                                             \
     }                                                                              \
-    static void property_handle_##funcname(uint8_t state, xcb_window_t window) {   \
+    static void property_handle_##funcname(uint8_t /*state*/, xcb_window_t window) {   \
         client* c = client_getbywin(window);                                       \
         if (c)                                                                     \
             property_update_##funcname(c, property_get_##funcname(c));             \
@@ -63,7 +63,7 @@ HANDLE_TEXT_PROPERTY(wm_window_role, ATOM_WM_WINDOW_ROLE, client_set_Role)
 #undef HANDLE_TEXT_PROPERTY
 
 #define HANDLE_PROPERTY(name)                                                \
-    static void property_handle_##name(uint8_t state, xcb_window_t window) { \
+    static void property_handle_##name(uint8_t /*state*/, xcb_window_t window) { \
         client* c = client_getbywin(window);                                 \
         if (c)                                                               \
             property_update_##name(c, property_get_##name(c));               \
@@ -210,7 +210,7 @@ void property_update_wm_class(client* c, xcb_get_property_cookie_t cookie) {
     xcb_icccm_get_wm_class_reply_wipe(&hint);
 }
 
-static void property_handle_net_wm_strut_partial(uint8_t state, xcb_window_t window) {
+static void property_handle_net_wm_strut_partial(uint8_t /*state*/, xcb_window_t window) {
     client* c = client_getbywin(window);
 
     if (c) {
@@ -303,7 +303,7 @@ void property_update_wm_protocols(client* c, xcb_get_property_cookie_t cookie) {
  * \param state currently unused
  * \param window The window to obtain update the property with.
  */
-static void property_handle_xembed_info(uint8_t state, xcb_window_t window) {
+static void property_handle_xembed_info(uint8_t /*state*/, xcb_window_t window) {
     auto emwinIt = std::find_if(Manager::get().embedded.begin(),
                                 Manager::get().embedded.end(),
                                 [window](const auto& w) { return w.win == window; });
@@ -315,7 +315,7 @@ static void property_handle_xembed_info(uint8_t state, xcb_window_t window) {
     }
 }
 
-static void property_handle_net_wm_opacity(uint8_t state, xcb_window_t window) {
+static void property_handle_net_wm_opacity(uint8_t /*state*/, xcb_window_t window) {
     lua_State* L = globalconf_get_lua_State();
     drawin_t* drawin = drawin_getbywin(window);
 
@@ -333,7 +333,7 @@ static void property_handle_net_wm_opacity(uint8_t state, xcb_window_t window) {
     }
 }
 
-static void property_handle_xrootpmap_id(uint8_t state, xcb_window_t window) {
+static void property_handle_xrootpmap_id(uint8_t /*state*/, xcb_window_t /*window*/) {
     lua_State* L = globalconf_get_lua_State();
     root_update_wallpaper();
     signal_object_emit(L, &Lua::global_signals, "wallpaper_changed", 0);
@@ -344,7 +344,7 @@ static void property_handle_xrootpmap_id(uint8_t state, xcb_window_t window) {
  */
 static void property_handle_propertynotify_xproperty(xcb_property_notify_event_t* ev) {
     lua_State* L = globalconf_get_lua_State();
-    xproperty lookup = {.atom = ev->atom};
+    xproperty lookup = {.atom = ev->atom, .name = "", .type = xproperty::PROP_STRING};
     lua_object_t* obj = nullptr;
 
     auto it = Manager::get().xproperties.find(lookup);

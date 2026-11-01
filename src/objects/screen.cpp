@@ -463,7 +463,7 @@ static void viewports_notify(lua_State* L) {
     screen_class.emit_signal(L, "property::_viewports", 1);
 }
 
-static viewport_t* viewport_add(lua_State* L, area_t area) {
+static viewport_t* viewport_add(lua_State* /*L*/, area_t area) {
     /* Search existing to avoid having to deduplicate later */
     viewport_t* a = first_screen_viewport;
 
@@ -569,7 +569,7 @@ static screen_t* screen_add(lua_State* L, std::vector<screen_t*>* screens) {
 /* Monitors were introduced in RandR 1.5 */
 #ifdef XCB_RANDR_GET_MONITORS
 
-static screen_output_t screen_get_randr_output(lua_State* L,
+static screen_output_t screen_get_randr_output(lua_State* /*L*/,
                                                xcb_randr_monitor_info_iterator_t* it) {
     screen_output_t output;
     xcb_randr_output_t* randr_outputs;
@@ -641,7 +641,7 @@ static void screen_scan_randr_monitors(lua_State* L, std::vector<screen_t*>* scr
 static void screen_scan_randr_monitors(lua_State* L, screen_array_t* screens) {}
 #endif
 
-static void screen_get_randr_crtcs_outputs(lua_State* L,
+static void screen_get_randr_crtcs_outputs(lua_State* /*L*/,
                                            xcb_randr_get_crtc_info_reply_t* crtc_info_r,
                                            std::vector<screen_output_t>* outputs) {
     xcb_randr_output_t* randr_outputs = xcb_randr_get_crtc_info_outputs(crtc_info_r);
@@ -844,7 +844,7 @@ void screen_scan(void) {
     screen_scan_common(false);
 }
 
-static int luaA_scan_quiet(lua_State* L) {
+static int luaA_scan_quiet(lua_State* /*L*/) {
     screen_scan_common(true);
     return 0;
 }
@@ -919,7 +919,7 @@ static void screen_modified(screen_t* existing_screen, screen_t* other_screen) {
     }
 }
 
-static gboolean screen_refresh(gpointer unused) {
+static gboolean screen_refresh(gpointer /*unused*/) {
     Manager::get().x.screen_refresh_pending = false;
 
     monitor_unmark();

@@ -309,7 +309,7 @@ static int luaA_key_get_keysym(lua_State* L, lua_object_t* k) {
     return 1;
 }
 
-static int luaA_key_set_key(lua_State* L, keyb_t* k) {
+static int luaA_key_set_key(lua_State* L, keyb_t* /*k*/) {
     size_t klen;
     const char* key = luaL_checklstring(L, -1, &klen);
     luaA_keystore(L, -3, key, klen);
@@ -325,7 +325,7 @@ void key_class_setup(lua_State* L) {
 
     key_class.setup(L, methods.data(), meta.data());
 
-    auto setKey = [](lua_State* L, lua_object_t* b) -> int {
+    auto setKey = [](lua_State* L, lua_object_t* /*b*/) -> int {
         size_t klen;
         const char* key = luaL_checklstring(L, -1, &klen);
         luaA_keystore(L, -3, key, klen);

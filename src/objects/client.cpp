@@ -3605,37 +3605,37 @@ static int luaA_client_set_screen(lua_State* L, lua_object_t* c) {
     return 0;
 }
 
-static int luaA_client_set_hidden(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_hidden(lua_State* L, lua_object_t* /*c*/) {
     client_set_hidden(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }
 
-static int luaA_client_set_minimized(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_minimized(lua_State* L, lua_object_t* /*c*/) {
     client_set_minimized(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }
 
-static int luaA_client_set_fullscreen(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_fullscreen(lua_State* L, lua_object_t* /*c*/) {
     client_set_fullscreen(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }
 
-static int luaA_client_set_modal(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_modal(lua_State* L, lua_object_t* /*c*/) {
     client_set_modal(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }
 
-static int luaA_client_set_maximized(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_maximized(lua_State* L, lua_object_t* /*c*/) {
     client_set_maximized(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }
 
-static int luaA_client_set_maximized_horizontal(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_maximized_horizontal(lua_State* L, lua_object_t* /*c*/) {
     client_set_maximized_horizontal(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }
 
-static int luaA_client_set_maximized_vertical(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_maximized_vertical(lua_State* L, lua_object_t* /*c*/) {
     client_set_maximized_vertical(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }
@@ -3649,7 +3649,7 @@ static int luaA_client_set_icon(lua_State* L, lua_object_t* c) {
     return 0;
 }
 
-static int luaA_client_set_focusable(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_focusable(lua_State* L, lua_object_t* /*c*/) {
     if (lua_isnil(L, -1)) {
         client_unset_focusable(L, -3);
     } else {
@@ -3658,7 +3658,7 @@ static int luaA_client_set_focusable(lua_State* L, lua_object_t* c) {
     return 0;
 }
 
-static int luaA_client_set_sticky(lua_State* L, lua_object_t* c) {
+static int luaA_client_set_sticky(lua_State* L, lua_object_t* /*c*/) {
     client_set_sticky(L, -3, Lua::checkboolean(L, -1));
     return 0;
 }

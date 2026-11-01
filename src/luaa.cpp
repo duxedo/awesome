@@ -241,7 +241,7 @@ static int exec(lua_State* L) {
  * @staticfct restart
  * @noreturn
  */
-static int restart(lua_State* L) {
+static int restart(lua_State* /*L*/) {
     awesome_restart();
     return 0;
 }
@@ -268,7 +268,7 @@ static int kill(lua_State* L) {
  * @staticfct sync
  * @noreturn
  */
-static int sync(lua_State* L) {
+static int sync(lua_State* /*L*/) {
     getConnection().aux_sync();
     return 0;
 }
@@ -997,7 +997,7 @@ static void add_to_search_path(lua_State* L, const Paths& searchpath, bool for_l
 /** Initialize the Lua VM
  * \param xdg An xdg handle to use to get XDG basedir.
  */
-void init(xdgHandle* xdg, const Paths& searchpath) {
+void init(xdgHandle* /*xdg*/, const Paths& searchpath) {
     lua_State* L;
     const struct luaL_Reg awesome_lib[] = {
       {                   "quit",                      Lua::quit},
@@ -1208,12 +1208,12 @@ std::optional<std::filesystem::path> find_config(xdgHandle* xdg,
     return {};
 }
 
-int class_index_miss_property(lua_State* L, lua_object_t* obj) {
+int class_index_miss_property(lua_State* L, lua_object_t* /*obj*/) {
     signal_object_emit(L, &global_signals, "debug::index::miss", 2);
     return 0;
 }
 
-int class_newindex_miss_property(lua_State* L, lua_object_t* obj) {
+int class_newindex_miss_property(lua_State* L, lua_object_t* /*obj*/) {
     signal_object_emit(L, &global_signals, "debug::newindex::miss", 3);
     return 0;
 }

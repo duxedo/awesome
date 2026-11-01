@@ -358,7 +358,7 @@ static void a_xcb_check(void) {
     }
 }
 
-static gboolean a_xcb_io_cb(gint fd, GIOCondition cond, gpointer data) {
+static gboolean a_xcb_io_cb(gint /*fd*/, GIOCondition /*cond*/, gpointer /*data*/) {
     /* a_xcb_check() already handled all events */
 
     if (auto err = getConnection().connection_has_error()) {
@@ -427,7 +427,7 @@ static void signal_child(int signum) {
 }
 
 /* There was a SIGCHLD signal. Read from sigchld_pipe and reap children. */
-static gboolean reap_children(gint fd, GIOCondition cond, gpointer data) {
+static gboolean reap_children(gint /*fd*/, GIOCondition /*cond*/, gpointer /*data*/) {
     pid_t child;
     int status;
     char buffer[1024];
@@ -448,7 +448,7 @@ static gboolean reap_children(gint fd, GIOCondition cond, gpointer data) {
 /** Function to exit on some signals.
  * \param data currently unused
  */
-static gboolean exit_on_signal(gpointer data) {
+static gboolean exit_on_signal(gpointer /*data*/) {
     g_main_loop_quit(Manager::get().loop);
     return TRUE;
 }
@@ -461,7 +461,7 @@ void awesome_restart(void) {
 /** Function to restart awesome on some signals.
  * \param data currently unused
  */
-static gboolean restart_on_signal(gpointer data) {
+static gboolean restart_on_signal(gpointer /*data*/) {
     awesome_restart();
     return TRUE;
 }

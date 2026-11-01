@@ -134,7 +134,7 @@ static gboolean spawn_monitor_timeout(gpointer sequence) {
     return FALSE;
 }
 
-static void spawn_monitor_event(SnMonitorEvent* event, void* data) {
+static void spawn_monitor_event(SnMonitorEvent* event, void* /*data*/) {
     lua_State* L = globalconf_get_lua_State();
     SnStartupSequence* sequence = sn_monitor_event_get_startup_sequence(event);
     SnMonitorEventType event_type = sn_monitor_event_get_type(event);

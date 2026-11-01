@@ -105,7 +105,7 @@ static bool event_key_match(xcb_key_press_event_t* ev, keyb_t* k, void* data) {
             (k->modifiers == XCB_BUTTON_MASK_ANY || k->modifiers == ev->state));
 }
 
-static bool event_button_match(xcb_button_press_event_t* ev, button_t* b, void* data) {
+static bool event_button_match(xcb_button_press_event_t* ev, button_t* b, void* /*data*/) {
     return ((!b->button() || ev->detail == b->button()) &&
             (b->modifiers() == XCB_BUTTON_MASK_ANY || b->modifiers() == ev->state));
 }
@@ -992,7 +992,7 @@ static bool should_ignore(xcb_generic_event_t* event) {
 }
 
 template <typename ArgT>
-ArgT get_argt(void (*fun)(ArgT)) {
+ArgT get_argt(void (*/*fun*/)(ArgT)) {
     return nullptr;
 }
 

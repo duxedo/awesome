@@ -84,8 +84,8 @@ srcs = [
     'src/objects/selection_getter.cpp',
     'src/objects/window.cpp'
 ]
-add_project_arguments('-Wunused', language : 'c')
-add_project_arguments('-Wunused', language : 'cpp')
+add_project_arguments(['-Wall', '-Wextra'], language : 'c')
+add_project_arguments(['-Wall', '-Wextra'], language : 'cpp')
 
 include_dir = [
     'src',

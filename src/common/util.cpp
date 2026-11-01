@@ -56,7 +56,7 @@ void log_messagev(char tag,
                   const std::source_location loc,
                   std::string_view format,
                   fmt::format_args args) {
-    fmt::print("{}{}: awesome: {}:{}: {}\n",
+    fmt::print(file, "{}{}: awesome: {}:{}: {}\n",
                tag,
                a_current_time_str(),
                loc.function_name(),
