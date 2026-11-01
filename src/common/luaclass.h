@@ -216,7 +216,8 @@ class lua_class_t {
         , _allocator(iface.allocator)
         , _collector(iface.collector)
         , _index_miss_property(iface.index_miss_property)
-        , _newindex_miss_property(iface.newindex_miss_property) {}
+        , _newindex_miss_property(iface.newindex_miss_property)
+        , _checker(iface.checker) {}
 
     void setup(lua_State* L, const struct luaL_Reg methods[], const struct luaL_Reg meta[]);
 
