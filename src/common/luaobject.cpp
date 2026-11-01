@@ -323,8 +323,6 @@ int luaA_object_tostring(lua_State* state) {
         }
     }
 
-    L.push(std::format(": {}", static_cast<const void*>(object)));
-
     lua_pushfstring(L.L, ": %p", object);
 
     L.concat(offset + 1);
