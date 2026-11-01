@@ -66,7 +66,7 @@ struct area_t {
     point bottom_right() const { return {top_left.x + width, top_left.y + height}; }
 
     bool inside(point p) const {
-        return (left() > p.x || right() <= p.x) && (top() > p.y || bottom() <= p.y);
+        return p.x >= left() && p.x < right() && p.y >= top() && p.y < bottom();
     }
     operator XCB::Rect() const { return {(int16_t)left(), (int16_t)top(), width, height}; }
 };
