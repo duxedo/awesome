@@ -84,8 +84,8 @@ srcs = [
     'src/objects/selection_getter.cpp',
     'src/objects/window.cpp'
 ]
-add_project_arguments(['-Wall', '-Wextra'], language : 'c')
-add_project_arguments(['-Wall', '-Wextra'], language : 'cpp')
+add_project_arguments(['-Wall', '-Wextra', '-Wno-parentheses'], language : 'c')
+add_project_arguments(['-Wall', '-Wextra', '-Wno-parentheses'], language : 'cpp')
 
 include_dir = [
     'src',
@@ -139,6 +139,27 @@ version_h = configure_file(input: 'templates/awesome-version-internal.h.in', out
 executable(
     'redundant',
     [srcs, atoms_int, atoms_ext, config_h, version_h],
+    dependencies : [deps, m_dep],
+    include_directories : include_dir,
+    c_args: ['-Wno-unused-function'],
+    cpp_args: ['-Wno-unused-function'],
+    link_args: ['-Wl,--export-dynamic-symbol=*_ffi']
+)
+
+executable(
+    'test-gravity',
+    [['tests/test-gravity.c'], atoms_int, atoms_ext, config_h, version_h],
+    dependencies : [deps, m_dep],
+    include_directories : include_dir,
+    c_args: ['-Wno-unused-function'],
+    cpp_args: ['-Wno-unused-function'],
+    link_args: ['-Wl,--export-dynamic-symbol=*_ffi']
+)
+
+
+executable(
+    'test-systray',
+    [['tests/test-systray.cpp', 'src/common/atoms.cpp', 'src/common/util.cpp'], atoms_int, atoms_ext, config_h, version_h],
     dependencies : [deps, m_dep],
     include_directories : include_dir,
     c_args: ['-Wno-unused-function'],

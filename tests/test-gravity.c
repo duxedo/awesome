@@ -397,6 +397,8 @@ static void handle_configure_notify(xcb_configure_notify_event_t *ev)
     case TEST_STATE_DONE:
         if (!synthetic)
             return;
+    case TEST_STATE_DONE_GOT_CONFIGURE:
+        break;
     }
 
     check(false, "Unexpected configure notify for window 0x%x with gravity %d, %dx%d+%d+%d%s",
@@ -455,7 +457,7 @@ static void handle_client_message(xcb_client_message_event_t *event)
 
     check(window_state.window == event->window, "Got weird client message?!?");
 
-    if (event->data.data32[0] != (int) window_state.state)
+    if (event->data.data32[0] != (uint32_t) window_state.state)
         return;
 
     window_state.sent_delayed_proceed = false;
@@ -498,6 +500,10 @@ static void handle_client_message(xcb_client_message_event_t *event)
         window_state.state = TEST_STATE_DONE;
         done = true;
         return;
+    case TEST_STATE_DONE:
+        break;
+    case TEST_STATE_DONE_GOT_CONFIGURE:
+        break;
     }
 }
 

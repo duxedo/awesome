@@ -33,7 +33,7 @@ table.insert(steps, function()
         layout = wibox.layout.fixed.horizontal
     }
 
-    pid1 = spawn("./test-systray")
+    pid1 = spawn("test-systray")
 
     return true
 end)
@@ -41,7 +41,7 @@ end)
 table.insert(steps, function()
     if draw_w ~= 80 then return end
 
-    pid2 = spawn("./test-systray")
+    pid2 = spawn("test-systray")
 
     return true
 end)

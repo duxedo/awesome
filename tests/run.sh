@@ -50,9 +50,10 @@ fi
 cd -P -- "$(dirname -- "$0")"
 this_dir="$PWD"
 source_dir="${this_dir%/*}"
-
 # Either the build dir is passed in $CMAKE_BINARY_DIR or we guess based on $PWD
 build_dir="$CMAKE_BINARY_DIR"
+export PATH="$PATH:$build_dir"
+
 if [ -z "$build_dir" ]; then
     if [ -d "$source_dir/build" ]; then
         build_dir="$source_dir/build"
