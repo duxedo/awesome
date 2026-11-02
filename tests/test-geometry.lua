@@ -10,6 +10,10 @@ local test_client = require("_client")
 local lgi = require("lgi")
 local gears = require("gears")
 
+local Gtk  = lgi.require('Gtk', '3.0')
+local Gdk  = lgi.require('Gdk', '3.0')
+local GdkX11  = lgi.require('GdkX11', '3.0')
+Gtk.init()
 local w = nil
 local w1_draw, w2_draw
 local windowid
@@ -287,7 +291,8 @@ for gravity, expectation in pairs(test_data) do
         function(count)
             if count == 1 then
                 print("testing gravity " .. gravity)
-                test_client(nil,nil,nil,nil,nil,{gravity=lgi.Gdk.Gravity[gravity]})
+                test_client(nil,nil,nil,nil,nil,{gravity=Gdk.Gravity[gravity]})
+                print("still testing gravity " .. gravity)
             else
                 local c = client.get()[1]
                 if c then
@@ -313,8 +318,8 @@ for gravity, expectation in pairs(test_data) do
             return true
         end,
         function()
-            local display = lgi.Gdk.Display.open(os.getenv("DISPLAY"))
-            local window = lgi.GdkX11.X11Window.foreign_new_for_display(display, windowid)
+            local display = Gdk.Display.open(os.getenv("DISPLAY"))
+            local window = GdkX11.X11Window.foreign_new_for_display(display, windowid)
             local x, y, width, height = window:get_geometry()
             print(gravity, x, y, width, height)
             assert(x == expectation[1])
@@ -325,15 +330,15 @@ for gravity, expectation in pairs(test_data) do
             return true
         end,
         function()
-            local display = lgi.Gdk.Display.open(os.getenv("DISPLAY"))
-            local window = lgi.GdkX11.X11Window.foreign_new_for_display(display, windowid)
+            local display = Gdk.Display.open(os.getenv("DISPLAY"))
+            local window = GdkX11.X11Window.foreign_new_for_display(display, windowid)
             if window then return end
             return true
         end,
         -- Additionally, checks our expectations are correct by adding decoration back.
         function(count)
             if count == 1 then
-                test_client(nil,nil,nil,nil,nil,{gravity=lgi.Gdk.Gravity[gravity]})
+                test_client(nil,nil,nil,nil,nil,{gravity=Gdk.Gravity[gravity]})
             else
                 local c = client.get()[1]
                 if c then
