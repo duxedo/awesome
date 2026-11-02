@@ -2230,7 +2230,7 @@ void client_manage(xcb_window_t w,
     /* Say spawn that a client has been started, with startup id as argument */
     auto startup_id = xutil_get_text_property_from_reply(reply);
 
-    if (startup_id.empty() && c->leader_window != XCB_NONE) {
+    if (!startup_id && c->leader_window != XCB_NONE) {
         /* GTK hides this property elsewhere. No idea why. */
         startup_id_q = getConnection().get_property(
           false, c->leader_window, ATOM_NET_STARTUP_ID, XCB_GET_PROPERTY_TYPE_ANY, 0, UINT_MAX);
@@ -2239,7 +2239,7 @@ void client_manage(xcb_window_t w,
     }
     c->setStartupId(startup_id);
 
-    spawn_start_notify(c, startup_id.c_str());
+    spawn_start_notify(c, startup_id ? startup_id->c_str() : "");
 
     client_class.emit_signal(L, "list", 0);
 
