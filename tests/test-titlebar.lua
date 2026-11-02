@@ -12,7 +12,7 @@ end
 
 local tiny_client_code_template = [[
 pcall(require, 'luarocks.loader')
-local Gtk, class = require('lgi').require('Gtk'), 'client'
+local Gtk, class = require('lgi').require('Gtk', 3.0), 'client'
 Gtk.init()
 window = Gtk.Window {default_width=100, default_height=100, title='title'}
 %s
