@@ -97,6 +97,7 @@
 #include "ewmh.h"
 #include "globalconf.h"
 #include "lua.h"
+#include "luaa.h"
 #include "math.h"
 #include "objects/drawable.h"
 #include "objects/screen.h"
@@ -1576,6 +1577,16 @@ void client_set_urgent(lua_State* L, int cidx, bool urgent) {
     }
 }
 
+
+std::optional<std::string> sv_to_string(const std::optional<std::string_view>& s)
+{
+    if(!s || s->empty())
+    {
+        return {};
+    }
+    return {std::string{s.value()}};
+}
+
 #define DO_CLIENT_SET_PROPERTY(prop)                                                              \
     void client_set_##prop(lua_State* L, int cidx, decltype(std::declval<client>().prop) value) { \
         auto c = client_class.checkudata<client>(L, cidx);                                        \
@@ -1603,12 +1614,12 @@ DO_CLIENT_SET_PROPERTY(skip_taskbar)
         luaA_object_emit_signal(L, cidx, "property::" #signal, 0); \
     }
 #define DO_CLIENT_SET_STRING_PROPERTY3(prop, getter, setter, signal)           \
-    void client_set_##prop(lua_State* L, int cidx, const std::string& value) { \
+    void client_set_##prop(lua_State* L, int cidx, const std::optional<std::string_view>& value) { \
         auto c = client_class.checkudata<client>(L, cidx);                     \
         if (c->getter() == value) {                                            \
             return;                                                            \
         }                                                                      \
-        c->setter(value);                                                      \
+        c->setter(sv_to_string(value)); \
         luaA_object_emit_signal(L, cidx, "property::" #signal, 0);             \
     }
 #define DO_CLIENT_SET_STRING_PROPERTY4(name, signal) \
@@ -1672,12 +1683,12 @@ void client_find_transient_for(client* c) {
 
 void client_set_ClassInstance(lua_State* L,
                               int cidx,
-                              const std::string& cls,
-                              const std::string& instance) {
+                              const std::optional<std::string_view>& cls,
+                              const std::optional<std::string_view>& instance) {
     auto c = client_class.checkudata<client>(L, cidx);
-    c->setCls(cls);
+    c->setCls(sv_to_string(cls));
     luaA_object_emit_signal(L, cidx, "property::class", 0);
-    c->setInstance(instance);
+    c->setInstance(sv_to_string(instance));
     luaA_object_emit_signal(L, cidx, "property::instance", 0);
 }
 
@@ -2253,7 +2264,7 @@ void client_manage(xcb_window_t w,
         log_warn(
           "Failed to manage window with name '{}', class '{}', instance '{}', because reparenting "
           "failed.",
-          c->getName().c_str(),
+          c->getName().value_or(c->getAltName().value_or("nil")),
           c->getCls().value_or("nil").c_str(),
           c->getInstance().value_or("nil").c_str());
         event_handle((xcb_generic_event_t*)error);
@@ -3696,7 +3707,9 @@ static int luaA_client_set_skip_taskbar(lua_State* L, lua_object_t*) {
 
 static int luaA_client_get_name(lua_State* L, lua_object_t* o) {
     auto c = static_cast<client*>(o);
-    lua_pushstring(L, !c->getName().empty() ? c->getName().c_str() : c->getAltName().c_str());
+
+    Lua::State{L}.push(c->getName().value_or(c->getAltName().value_or("")));
+
     return 1;
 }
 
@@ -3706,21 +3719,18 @@ static int luaA_client_get_name(lua_State* L, lua_object_t* o) {
  * \return The number of elements pushed on stack.
  */
 static int luaA_client_set_name(lua_State* L, lua_object_t*) {
-    const auto name = Lua::checkstring(L, -1);
-    client_set_Name(L, 1, std::string{name->begin(), name->end()});
+    client_set_Name(L, 1, Lua::checkstring(L, -1));
     return 0;
 }
 
 static int luaA_client_get_icon_name(lua_State* L, lua_object_t* o) {
     auto c = static_cast<client*>(o);
-    lua_pushstring(
-      L, !c->getIconName().empty() ? c->getIconName().c_str() : c->getAltIconName().c_str());
+    Lua::State{L}.push(c->getIconName().value_or(c->getAltIconName().value_or("nil")));
     return 1;
 }
 
 static int luaA_client_set_startup_id(lua_State* L, lua_object_t*) {
-    const char* startup_id = luaL_checkstring(L, -1);
-    client_set_StartupId(L, 1, startup_id);
+    client_set_StartupId(L, 1, Lua::checkstring(L, -1));
     return 0;
 }
 
@@ -4164,7 +4174,8 @@ static int luaA_client_get_some_icon(lua_State* L) {
 
 static int client_tostring(lua_State* L, lua_object_t* o) {
     auto c = static_cast<client*>(o);
-    const auto& name = c->getName().empty() ? c->getAltName() : c->getName();
+    fmt::print(">{} {}\n", c->getName().value_or("nil"), c->getAltName().value_or("nil"));
+    const auto& name = c->getName().value_or(c->getAltName().value_or("nil"));
     ssize_t limit = 20;
 
     lua_pushlstring(L, name.c_str(), MIN((ssize_t)name.size(), limit));
@@ -4233,7 +4244,7 @@ void client_class_setup(lua_State* L) {
 
     client_class.set_tostring(client_tostring);
     client_class.add_property(
-      "name", luaA_client_set_name, exportProp<&client::getName>(), luaA_client_set_name);
+      "name", luaA_client_set_name, luaA_client_get_name, luaA_client_set_name);
     client_class.add_property("transient_for", NULL, exportProp<&client::transient_for>(), NULL);
     client_class.add_property("skip_taskbar",
                               luaA_client_set_skip_taskbar,

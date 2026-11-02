@@ -102,18 +102,20 @@ struct client: public window_t {
     screen_t* screen;
     /** Client name */
   private:
-    std::string name, alt_name, icon_name, alt_icon_name;
+    std::optional<std::string> name, alt_name, icon_name, alt_icon_name;
 
   public:
-    const std::string& getName() const { return name; }
-    const std::string& getAltName() const { return alt_name; }
-    const std::string& getIconName() const { return icon_name; }
-    const std::string& getAltIconName() const { return alt_icon_name; }
+    const std::optional<std::string>& getName() const { return name; }
+    const std::optional<std::string>& getAltName() const { return alt_name; }
+    const std::optional<std::string>& getIconName() const { return icon_name; }
+    const std::optional<std::string>& getAltIconName() const { return alt_icon_name; }
 
-    void setName(const std::string& name) { this->name = name; }
-    void setAltName(const std::string& name) { this->alt_name = name; }
-    void setIconName(const std::string& name) { this->icon_name = name; }
-    void setAltIconName(const std::string& name) { this->alt_icon_name = name; }
+    void setName(const std::optional<std::string>& name) {
+        this->name = name;
+    }
+    void setAltName(const std::optional<std::string>& name) { this->alt_name = name; }
+    void setIconName(const std::optional<std::string>& name) { this->icon_name = name; }
+    void setAltIconName(const std::optional<std::string>& name) { this->alt_icon_name = name; }
     /** WM_CLASS stuff */
   private:
     std::optional<std::string> cls;
@@ -135,11 +137,11 @@ struct client: public window_t {
     bool got_configure_request;
     /** Startup ID */
   private:
-    std::string startup_id;
+    std::optional<std::string> startup_id;
 
   public:
-    const std::string& getStartupId() const { return startup_id; }
-    void setStartupId(const std::string& id) { startup_id = id; }
+    const std::optional<std::string>& getStartupId() const { return startup_id; }
+    void setStartupId(const std::optional<std::string>& id) { startup_id = id; }
 
     /** True if the client is sticky */
     bool sticky;
@@ -200,18 +202,18 @@ struct client: public window_t {
     bool size_hints_honor;
     /** Machine the client is running on. */
   private:
-    std::string machine;
+    std::optional<std::string> machine;
 
   public:
-    const std::string& getMachine() const { return machine; }
-    void setMachine(const std::string& machine) { this->machine = machine; }
+    const std::optional<std::string>& getMachine() const { return machine; }
+    void setMachine(const std::optional<std::string>& machine) { this->machine = machine; }
     /** Role of the client */
   private:
-    std::string role;
+    std::optional<std::string> role;
 
   public:
-    const std::string& getRole() const { return role; }
-    void setRole(const std::string& val) { role = val; }
+    const std::optional<std::string>& getRole() const { return role; }
+    void setRole(const std::optional<std::string>& val) { role = val; }
 
     /** Client pid */
     uint32_t pid;
@@ -257,16 +259,21 @@ void client_set_maximized_vertical(lua_State*, int, bool);
 void client_set_minimized(lua_State*, int, bool);
 void client_set_urgent(lua_State*, int, bool);
 void client_set_pid(lua_State*, int, uint32_t);
-void client_set_Role(lua_State*, int, const std::string&);
-void client_set_Machine(lua_State*, int, const std::string&);
-void client_set_IconName(lua_State*, int, const std::string&);
-void client_set_AltIconName(lua_State*, int, const std::string&);
-void client_set_ClassInstance(lua_State*, int, const std::string&, const std::string&);
+
+void client_set_Role(lua_State*, int, const std::optional<std::string_view>&);
+void client_set_Machine(lua_State*, int, const std::optional<std::string_view>&);
+void client_set_IconName(lua_State*, int, const std::optional<std::string_view>&);
+void client_set_AltIconName(lua_State*, int, const std::optional<std::string_view>&);
+
+void client_set_ClassInstance(lua_State*, int, const std::optional<std::string_view>&, const std::optional<std::string_view>&);
+
 void client_set_type(lua_State* L, int, window_type_t);
 void client_set_transient_for(lua_State* L, int, client*);
-void client_set_Name(lua_State* L, int, const std::string&);
-void client_set_StartupId(lua_State* L, int, const std::string&);
-void client_set_AltName(lua_State* L, int, const std::string&);
+
+void client_set_Name(lua_State* L, int, const std::optional<std::string_view>&);
+void client_set_StartupId(lua_State* L, int, const std::optional<std::string_view>&);
+void client_set_AltName(lua_State* L, int, const std::optional<std::string_view>&);
+
 void client_set_group_window(lua_State*, int, xcb_window_t);
 void client_set_icons(client*, std::vector<cairo_surface_handle>);
 void client_set_icon_from_pixmaps(client*, xcb_pixmap_t, xcb_pixmap_t);
