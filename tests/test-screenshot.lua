@@ -16,7 +16,7 @@ local capi = {
 -- the lua_executable portion may need to get ironed out. I need to specify 5.3
 local lua_executable = os.getenv("LUA")
 if lua_executable == nil or lua_executable == "" then
-    lua_executable = "lua5.3"
+    lua_executable = "luajit"
 end
 local client_dim = 250
 local tiny_client_code_template = [[
