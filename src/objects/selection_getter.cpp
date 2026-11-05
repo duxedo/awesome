@@ -153,7 +153,7 @@ static void selection_handle_selectionnotify(lua_State* L, int ud, xcb_atom_t pr
     ud = Lua::absindex(L, ud);
     selection = (selection_getter_t*)lua_touserdata(L, ud);
 
-    if (property != XCB_NONE) {
+    if (property == XCB_NONE) {
         selection_transfer_finished(L, ud);
         return;
     }
