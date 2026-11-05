@@ -17,8 +17,8 @@ end
 
 local header = [[
 local lgi = require("lgi")
-local Gdk = lgi.Gdk
-local Gtk = lgi.Gtk
+local Gdk = lgi.require("Gdk", 3.0)
+local Gtk = lgi.require("Gtk", 3.0)
 local GLib = lgi.GLib
 local clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
 ]]
