@@ -129,6 +129,12 @@ inline void log_message(
 #define log_warn(string, ...) \
     log_message('W', stderr, std::source_location::current(), string, ##__VA_ARGS__)
 
+#define log_assert(expr, message) \
+    if(!static_cast<bool>(expr)) { log_message('E', stderr, std::source_location::current(), "Assertion failed: \n {}" # expr, "" #message); }
+
+#define log_assert_eq(exprA, exprB, message) \
+    if((exprA) != (exprB)) { log_message('E', stderr, std::source_location::current(), "Assertion failed: " #exprA "({}) != " #exprB "({})\{}", (exprA), (exprB), "" #message); }
+
 #define awsm_check(condition)                                   \
     do {                                                        \
         if (!(condition))                                       \
