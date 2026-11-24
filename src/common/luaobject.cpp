@@ -33,6 +33,7 @@
 #include "common/luaclass.h"
 #include "common/lualib.h"
 #include "common/signal.h"
+#include "common/util.h"
 #include "lua.h"
 
 #include <format>
@@ -66,6 +67,7 @@ void* luaA_object_incref(lua_State* L, int tud, int oud) {
 
     /* Not reference able. */
     if (!pointer) {
+        log_warn("BUG referencing nil object");
         lua_remove(L, oud);
         return NULL;
     }
