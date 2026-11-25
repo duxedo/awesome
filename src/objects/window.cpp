@@ -345,7 +345,9 @@ int window_get_xproperty(lua_State* L, xcb_window_t window, int prop_idx) {
     xcb_atom_t type;
     uint32_t length;
 
-    type = prop->type == xproperty::PROP_STRING ? ATOM_UTF8_STRING : XCB_ATOM_CARDINAL;
+    type = prop->type == xproperty::PROP_STRING
+             ? ATOM_UTF8_STRING
+             : static_cast<xcb_atom_t>(XCB_ATOM_CARDINAL);
     length = prop->type == xproperty::PROP_STRING ? UINT32_MAX : 1;
     auto reply = getConnection().get_property_reply(
       getConnection().get_property_unchecked(false, window, prop->atom, type, 0, length));
