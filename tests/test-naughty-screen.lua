@@ -6,6 +6,7 @@ local steps = {}
 local naughty = require("naughty")
 local grect   = require("gears.geometry").rectangle
 local rnotif  = require("ruled.notification")
+require("common")
 
 -- Do not use whatever `rc.lua` has. This avoids having to update the test
 -- every time.
@@ -165,7 +166,8 @@ for _, legacy_preset in ipairs {true, false} do
     -- Delete a screen and make sure it gets GCed.
     table.insert(steps, function()
         s2:fake_remove()
-
+        -- s2 will be pinned in jit traces and won't clean up easily, so flush jit traces for test purposes
+        jit_flush()
         return true
     end)
 
@@ -182,6 +184,7 @@ for _, legacy_preset in ipairs {true, false} do
         -- Drop our string reference to s2.
         weak, s2 = setmetatable({s2}, {__mode="v"}), nil
 
+        jit_flush()
         return true
     end)
 

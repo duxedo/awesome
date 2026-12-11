@@ -8,6 +8,7 @@ local max = require("awful.layout.suit.max")
 local real_screen = screen[1]
 local fake_screen = screen.fake_add(50, 50, 500, 500)
 local test_client1, test_client2
+require('common')
 
 local list_count = 0
 screen.connect_signal("list", function()
@@ -82,6 +83,8 @@ local steps = {
         -- Wrap in a weak table to allow garbage collection
         fake_screen = setmetatable({ fake_screen }, { __mode = "v" })
 
+        -- Dump jit traces to allow garbage collection
+        jit_flush()
         return true
     end,
 

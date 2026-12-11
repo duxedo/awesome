@@ -301,7 +301,6 @@ screen_t* luaA_checkscreen(lua_State* L, int sidx) {
                   screen,
                   (int)Manager::get().screens.size());
         lua_pushnil(L);
-        std::cout << "checkscreen failed 1" << std::endl;
         return NULL;
     }
     return Manager::get().screens[screen - 1];

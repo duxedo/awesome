@@ -3,6 +3,7 @@ local runner = require("_runner")
 local awful = require("awful")
 local wibox = require("wibox")
 local gtable = require("gears.table")
+require('common')
 
 -- This test has been proven to perform unreliably on GitHub Actions.
 -- The additional Lua process that creates the test client will sometimes
@@ -91,13 +92,14 @@ local steps = {
             -- Wait for one iteration so that gears.timer handles other delayed
             -- calls (= the tasklist updates)
             second_call = true
+            jit_flush() -- dump jit traces to allow garbage collection
         elseif #client.get() == 0 then
             assert(#objs == 1)
 
             -- Test that we have a client and that it's invalid (tostring()
             -- causes an "invalid object" error)
             local success, msg = pcall(function() tostring(objs[1]) end)
-            assert(not success, msg)
+            assert(not success, "error: " .. tostring(msg))
             assert(msg:find("invalid object"), msg)
 
             -- Check that it is garbage-collectable
